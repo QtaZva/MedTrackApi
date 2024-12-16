@@ -1,0 +1,11 @@
+[{
+  "_id": {
+    "$oid": "676036645c68bab28db9b0bd"
+  },
+  "name": "John Doe",
+  "age": 30,
+  "diagnosis": "Hypertension",
+  "phone": "+123456789",
+  "address": "123 Main St, Springfield",
+  "email": "johndoe@example.com"
+}]
