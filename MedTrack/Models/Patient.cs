@@ -1,5 +1,6 @@
 ﻿using MongoDB.Bson.Serialization.Attributes;
 using MongoDB.Bson;
+using System.ComponentModel.DataAnnotations;
 
 namespace MedTrack.Models
 {
@@ -9,6 +10,7 @@ namespace MedTrack.Models
         [BsonRepresentation(BsonType.ObjectId)]
         public string Id { get; set; } = null!;
 
+        [Required]
         [BsonElement("name")]
         public string Name { get; set; } = null!;
 
@@ -26,5 +28,9 @@ namespace MedTrack.Models
 
         [BsonElement("email")]
         public string Email { get; set; } = null!;
+
+        [BsonElement("doctorId")]
+        [BsonRepresentation(BsonType.ObjectId)]
+        public string? DoctorId { get; set; }
     }
 }
