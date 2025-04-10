@@ -1,0 +1,42 @@
+[{
+  "_id": {
+    "$oid": "67ed38641f67c91548ac7ec7"
+  },
+  "email": "qtazva@mail.ru",
+  "passwordHash": "$2a$11$KXEkVeVl/Dehii5c93yQqOM.MNIXM7vuFssY.igaVDwdA18dzMsue",
+  "doctorId": {
+    "$oid": "67ed25c9194e9494b6743098"
+  },
+  "role": "Doctor"
+},
+{
+  "_id": {
+    "$oid": "67f0189cf6df9a3cefe74f6e"
+  },
+  "email": "admin@medtrack.com",
+  "passwordHash": "$2a$12$6gZKNd7x864/7tJc4WniyuwXTIlu12DpOZsCJ6.ZQXx161lnFhq3W",
+  "role": "Admin",
+  "doctorId": null
+},
+{
+  "_id": {
+    "$oid": "67f51df61d6a8f736843a3f3"
+  },
+  "email": "qtamva@mail.ru",
+  "passwordHash": "$2a$11$0KqIw5sLPpEXVwOWOxZm..flKGggevDowR.z/K3vAWQxh/FRvYlQ6",
+  "doctorId": {
+    "$oid": "67ed25e3194e9494b674309a"
+  },
+  "role": "Doctor"
+},
+{
+  "_id": {
+    "$oid": "67f6bd6acd36c6b023f41421"
+  },
+  "email": "TumTumSahur",
+  "passwordHash": "$2a$11$emVo/AQL4KMdMnr9/TAOhuP.GJzneD/txlgAO1iNs7bjbcPpJlJKq",
+  "doctorId": {
+    "$oid": "67ed25e3194e9494b674309a"
+  },
+  "role": "Doctor"
+}]

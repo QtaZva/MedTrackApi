@@ -18,9 +18,6 @@ namespace MedTrack.Models
         [BsonElement("phone")]
         public string Phone { get; set; } = null!;
 
-        [BsonElement("email")]
-        public string Email { get; set; } = null!;
-
         [BsonElement("department")]
         public string Department { get; set; } = null!;
     }

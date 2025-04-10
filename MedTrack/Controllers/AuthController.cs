@@ -1,4 +1,6 @@
-﻿using MedTrack.Services;
+﻿using MedTrack.Models;
+using MedTrack.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MedTrack.Controllers
@@ -15,7 +17,7 @@ namespace MedTrack.Controllers
         }
 
         [HttpPost("register")]
-        public async Task<IActionResult> Register([FromBody] LoginRequest request)
+        public async Task<IActionResult> Register([FromBody] RegisterRequest request)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
@@ -23,7 +25,7 @@ namespace MedTrack.Controllers
             try
             {
                 await _userService.RegisterAsync(request.Email, request.Password);
-                return Ok("Регистрация прошла успешно");
+                return Ok("Регистрация прошла успешно. Ожидайте привязки администратором.");
             }
             catch (Exception ex)
             {
@@ -47,11 +49,53 @@ namespace MedTrack.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
+        [HttpGet("pending-users")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> GetPendingUsers()
+        {
+            try
+            {
+                var users = await _userService.GetPendingUsersAsync();
+                return Ok(users);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPost("assign-doctor")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> AssignDoctor([FromBody] AssignDoctorRequest request)
+        {
+            try
+            {
+                await _userService.AssignDoctorAsync(request.UserId, request.DoctorId);
+                return Ok("Доктор успешно привязан");
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+    }
+
+    public class RegisterRequest
+    {
+        public string Email { get; set; } = null!;
+        public string Password { get; set; } = null!;
     }
 
     public class LoginRequest
     {
         public string Email { get; set; } = null!;
         public string Password { get; set; } = null!;
+    }
+
+    public class AssignDoctorRequest
+    {
+        public string UserId { get; set; } = null!;
+        public string DoctorId { get; set; } = null!;
     }
 }

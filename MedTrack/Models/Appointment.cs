@@ -22,5 +22,7 @@ namespace MedTrack.Models
 
         [BsonElement("status")]
         public string Status { get; set; } = null!;
+        [BsonElement("result")]
+        public string Result { get; set; } = null!;
     }
 }

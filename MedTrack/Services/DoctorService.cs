@@ -13,6 +13,8 @@ namespace MedTrack.Services
             var database = mongoClient.GetDatabase(mongoSettings.Value.DatabaseName);
             _doctorsCollection = database.GetCollection<Doctor>("doctors");
         }
+        public async Task<Doctor?> GetByIdAsync(string id) =>
+            await _doctorsCollection.Find(x => x.Id == id).FirstOrDefaultAsync();
 
         public async Task<List<Doctor>> GetAsync() =>
             await _doctorsCollection.Find(_ => true).ToListAsync();

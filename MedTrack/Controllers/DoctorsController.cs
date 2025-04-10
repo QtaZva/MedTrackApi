@@ -18,21 +18,27 @@ namespace MedTrack.Controllers
             _doctorService = doctorService;
         }
 
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetDoctorById(string id)
+        {
+            try
+            {
+                var doctor = await _doctorService.GetByIdAsync(id);
+                if (doctor == null)
+                    return NotFound("Доктор не найден");
+                return Ok(doctor);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
         [HttpGet]
         public async Task<ActionResult<List<Doctor>>> Get()
         {
             var doctors = await _doctorService.GetAsync();
             return Ok(doctors);
-        }
-
-        [HttpGet("{id:length(24)}")]
-        public async Task<ActionResult<Doctor>> Get(string id)
-        {
-            if (!ObjectId.TryParse(id, out _))
-                return BadRequest("Некорректный формат ID");
-
-            var doctor = await _doctorService.GetAsync(id);
-            return doctor == null ? NotFound() : Ok(doctor);
         }
 
         [HttpPost]
